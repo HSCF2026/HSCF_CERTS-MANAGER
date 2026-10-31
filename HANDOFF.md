@@ -2,7 +2,7 @@
 
 This file is the complete brief for running the HydroScience COA badge system. It is written for a Claude assistant working for HydroScience Custom Formulations, and works just as well for a person. Read it fully before making changes.
 
-Built and maintained by Dawg Haus Creative. Current as of October 20, 2026.
+Built and maintained by Dawg Haus Creative. Current as of October 31, 2026.
 
 ## Contents
 
@@ -101,28 +101,26 @@ Optional columns the script also reads, if someone adds them to the header row:
 | `verifier` | Replaces "HydroScience Custom Formulations" in the popup footer |
 | `verifier_url` | Replaces the footer link |
 
-**The example row.** `example-daily-foundation` is the demo product. It uses HydroScience's sample COA template, so its brand, product, and lot are placeholders ("Example Brand", "Daily Foundation Complex", lot 26-0301). The test page and https://hydroscience.health/certifications/ both use it. Don't delete it or give its `badge_id` to a real brand.
+**The example row.** `example-daily-foundation` is the demo product. It uses HydroScience's sample COA, so its brand, product, and lot are placeholders ("Example Brand", "Example Product", lot A00000). The test page and https://hydroscience.health/certifications/ both use it. Don't delete it or give its `badge_id` to a real brand.
 
 ## 6. Reading an HSCF COA
 
-HydroScience COAs follow the "Certificate of Analysis, 3rd Party Guaranteed" template. Map it to the sheet like this:
+HydroScience COAs follow the "HydroScience™ Certifications · Certificate of Analysis, 3rd Party Guarantee" template (updated October 2026). Map it to the sheet like this:
 
 | COA section | Sheet column |
 | --- | --- |
 | 1. General Product Information: Brand Name | `brand` |
 | 1. General Product Information: Product Name | `product` |
 | 1. General Product Information: Lot Number | `lot` |
-| 1. General Product Information: Date of Certification | `certified` |
-| 1. General Product Information: Expiration Date | `expires` |
-| The six result icons: Purity, Potency, Microbial Safety, Heavy Metals, Pesticide Residues, Residual Solvents | `tests`, using each icon's result word exactly as printed |
-| 2. Ingredient Verification: Ingredient, Label Claim, Actual columns | `potency`, one entry per row, units kept as printed |
+| 1. General Product Information: Certification Date | `certified`, written as printed |
+| Quality Scorecard: Purity, Potency, Heavy Metals, Microbial | `tests`, for example `Purity:Passed, Potency:Passed, Heavy Metals:Passed, Microbial:Passed`. Use each result exactly as printed |
+| 2. Ingredient Verification: Ingredient, Label Claim, Actual Result columns | `potency`, one entry per row, units kept as printed |
 
-Sections 3 to 5 (microbial, heavy metals, and chemical analysis) aren't shown on the badge beyond the six screens. Visitors can read them in the full PDF.
+The current template has no expiration date, so leave `expires` blank. The popup then leaves that line out.
 
-Known issues in the current template, worth fixing in the template itself:
+Sections 3 to 5 (heavy metals, microbial, and chemical analysis) aren't shown on the badge beyond the scorecard. Visitors can read them in the full PDF.
 
-- Section 2 lists "Label Ingredient 2" where every other row says "Active Ingredient".
-- Section 4, Heavy Metals Analysis, repeats the microbial test names (Total Aerobic Count, Total Yeast & Mold, E. coli, Salmonella) instead of listing metals.
+Before entering a COA, check the units in the Ingredient Verification table. The badge calculates each percentage from the two numbers only, so a unit typo (for example label `20 mcg`, actual `22 mg`) still shows the right percentage but prints the mismatched units in the popup. Send a COA with mismatched units back for correction.
 
 ## 7. Task: a new COA arrives for an existing product
 
@@ -224,7 +222,7 @@ Things to tell brands:
 
 | Check | How |
 | --- | --- |
-| Script and sheet are both working | Open the test page. Both badges should show lot 26-0301 and "6 of 6 screens passed" |
+| Script and sheet are both working | Open the test page. Both badges should show the example row's lot (currently A00000) and "4 of 4 screens passed" |
 | A row is published correctly | Open the published sheet link from section 2 and find the row |
 | A brand's badge is working | Open their live page, click the badge, and check the popup's lot and dates |
 | A change has gone through | Wait 5 minutes after editing the sheet, then reload the page |
