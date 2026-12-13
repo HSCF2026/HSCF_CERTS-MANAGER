@@ -2,7 +2,7 @@
 
 This file is the complete brief for running the HydroScience COA badge system. It is written for a Claude assistant working for HydroScience Custom Formulations, and works just as well for a person. Read it fully before making changes.
 
-Built and maintained by Dawg Haus Creative. Current as of October 31, 2026.
+Built and maintained by Dawg Haus Creative. Current as of December 13, 2026.
 
 ## Contents
 
@@ -26,7 +26,7 @@ Built and maintained by Dawg Haus Creative. Current as of October 31, 2026.
 
 HydroScience brands put a "3rd-Party Lab Tested" badge on their websites, usually on product pages under the Add to Cart button. The badge shows the HydroScience "3rd Party Verified" logo, the product's lot number, and how many quality screens it passed.
 
-When a shopper clicks the badge, a popup opens with the product's Certificate of Analysis (COA): the six quality screens, potency against label claim for each active ingredient, and the full COA PDF.
+When a shopper clicks the badge, a popup opens with the product's Certificate of Analysis (COA): the quality scorecard, potency against label claim for each active ingredient, and the full COA PDF.
 
 The point is trust: brands show customers their testing, and every badge links back to HydroScience.
 
@@ -34,7 +34,7 @@ The point is trust: brands show customers their testing, and every badge links b
 
 | Piece | Location | Who controls it |
 | --- | --- | --- |
-| Badge sheet (the data) | Google Sheet **"HydroScience COA Badges"** in HydroScience's Google Drive | HydroScience |
+| Badge sheet (the data) | Google Sheet **"HydroScience COA Badges"** in HydroScience's Google Drive, tab `Untitled`: https://docs.google.com/spreadsheets/d/1WJVxknUTupRAIBE_zcrepPESveCscVFOG_7-DwbSQuI/edit | HydroScience (owner marketing@hydrosciencellc.com) |
 | Published sheet (what badges read) | https://docs.google.com/spreadsheets/d/e/2PACX-1vR-QIcE9L1UbD7rp9zUscn5neva4zCCKZ02aHEj-kZBBPX0fcIsOJdN5YK-bT0w2rbAJHN36jL4K9yF/pub?output=csv | Created by publishing the sheet to the web as CSV |
 | Badge script (the code) | GitHub repo https://github.com/dawghauscreative/HSCF_CERTS-MANAGER | Dawg Haus Creative |
 | Hosted script (what websites load) | https://dawghauscreative.github.io/HSCF_CERTS-MANAGER/hs-coa-widget.min.js | Served by GitHub Pages from the repo |
@@ -61,7 +61,7 @@ What this means in practice:
 
 **The badge** comes in three styles:
 
-- **Seal:** logo, "3rd-Party Lab Tested", "Certificate of Analysis", and a line like "Lot 26-0301 · 6 of 6 screens passed". Light or dark.
+- **Seal:** logo, "3rd-Party Lab Tested", "Certificate of Analysis", and a line like "Lot A00000 · 4 of 4 screens passed". Light or dark.
 - **Pill:** a small "Lab Tested | View COA" button for footers, announcement bars, or next to a price. Light or dark.
 - **Floating:** the pill pinned to the bottom-left or bottom-right corner of every page.
 
@@ -88,7 +88,7 @@ One row per product. **Never rename, reorder, or delete the header row.** New pr
 | `certified` | Date of certification, MM/DD/YYYY | `03/01/2026` |
 | `expires` | Expiration date, MM/DD/YYYY | `03/01/2028` |
 | `potency` | Each active ingredient as `name\|label claim\|tested amount`, separated by `; ` | `Vitamin C\|500 mg\|560 mg; Zinc\|15 mg\|16.2 mg` |
-| `tests` | Each screen as `name:result`, separated by `, `. If left blank, the badge shows the six standard screens as Passed, so only leave it blank when all six passed | `Purity:Passed, Potency:Passed, Microbial Safety:Passed, Heavy Metals:Passed, Pesticide Residues:Passed, Residual Solvents:Passed` |
+| `tests` | Each Quality Scorecard item as `name:result`, separated by `, `. Always fill it: if left blank, the badge falls back to six old screens marked Passed | `Purity:Passed, Potency:Passed, Heavy Metals:Passed, Microbial:Passed` |
 | `notes` | Internal notes. Never shown to visitors | `Lot 26-0301 COA received 03/02/2026` |
 
 In `potency`, the `|` separators are plain vertical bars. The backslashes in the table above are only there to display them.
