@@ -269,7 +269,7 @@
       var marker = (100 / max * 100).toFixed(2);
       potency = '<section><div class="sh"><h3>Potency vs. label claim</h3><span class="tally">' +
         cfg.potency.filter(function (p) { return p.pct >= 100; }).length + "/" + cfg.potency.length + " meet claim</span></div>" +
-        (allMeet ? '<p class="note">Every active ingredient tested at or above the amount on the label.</p>' : "") +
+        (allMeet ? '<p class="note">Every active ingredient meets or exceeds its label claim.</p>' : "") +
         '<ul class="bars">' + cfg.potency.map(function (p) {
           return "<li><span class=\"bn\">" + esc(p.name) + '</span><span class="bp">' + p.pct + "%</span>" +
             '<span class="tr"><span class="fi' + (p.pct < 100 ? " lo" : "") + '" style="width:' + Math.min(100, p.pct / max * 100).toFixed(2) + '%"></span>' +

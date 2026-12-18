@@ -69,7 +69,7 @@ What this means in practice:
 
 - Brand, product, lot, certified date, and expiration date.
 - The quality screens, each with a check mark and its result. A screen that didn't pass shows in orange with an X.
-- Potency vs. label claim: a bar per active ingredient with its percentage, the label amount, and the tested amount. The badge calculates the percentages from the sheet. An ingredient under 100% shows in orange. When every ingredient is at or above 100%, it adds "Every active ingredient tested at or above the amount on the label."
+- Potency vs. label claim: a bar per active ingredient with its percentage, the label amount, and the tested amount. The badge calculates the percentages from the sheet. An ingredient under 100% shows in orange. When every ingredient is at or above 100%, it adds "Every active ingredient meets or exceeds its label claim."
 - The full COA PDF on desktop, with an "Open PDF" button. Phones can't display a PDF inside a page, so phone visitors get a "View full certificate" button that opens it.
 - A footer, "Independently tested. Verified by HydroScience™ Certifications.", where the name links to https://hydroscience.health/certifications/.
 
