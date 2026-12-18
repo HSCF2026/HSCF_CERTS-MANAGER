@@ -268,6 +268,7 @@ Things to keep:
 
 ## 15. Rules for Claude
 
+- **Wording: the seal and popup say "3rd Party Verified™", never "guaranteed" or "guarantee"** (Matt, Dec 17, 2026; brand book). Also avoid "certified safe", "pure", "clean", "toxin-free" and FDA-approved claims in anything a visitor sees.
 - **Only enter values printed on the COA.** Never estimate, round, or fill in a missing value.
 - **Stop if the COA is incomplete.** If a field is missing, unreadable, or still a template placeholder like `[Enter Lot Number]` or `[MM/DD/YYYY]`, leave the old value and ask a person.
 - **Flag bad results before saving.** If any screen says something other than Passed, or any ingredient tested below its label claim, tell a person before updating the sheet. The badge shows it publicly in orange.

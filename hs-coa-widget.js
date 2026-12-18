@@ -294,7 +294,7 @@
       '<div class="pn" role="dialog" aria-modal="true" aria-labelledby="hs-t">' +
       '<button class="x" type="button" aria-label="Close certificate" data-x>' + CLOSE + "</button>" +
       '<aside class="sum">' +
-      '<header class="hd">' + seal(62) + '<div><p class="eb">3rd Party Guaranteed</p><h2 id="hs-t">Certificate of Analysis</h2></div></header>' +
+      '<header class="hd">' + seal(62) + '<div><p class="eb">3rd Party Verified\u2122</p><h2 id="hs-t">Certificate of Analysis</h2></div></header>' +
       '<div class="bd">' +
       (facts ? '<dl class="facts">' + facts + "</dl>" : "") +
       '<section><div class="sh"><h3>Quality screens</h3><span class="tally">' + ok + "/" + cfg.tests.length + ' passed</span></div><ul class="tests">' + tests + "</ul></section>" +
